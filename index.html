@@ -403,7 +403,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
     <div class="tb-group"><span class="tb-lbl">Valija</span>
       <button type="button" class="tsw" role="switch" aria-checked="true" id="tb-bag" aria-label="Con valija despachada"><span class="swt"><span class="knob">🧳</span></span><span class="tsw-txt" id="tb-bag-txt">Con valija</span></button></div>
     <div class="tb-group"><span class="tb-lbl">Personas</span>
-      <div class="tseg" id="tb-pax"><button type="button" data-pax="6" aria-pressed="true">6</button><button type="button" data-pax="7" aria-pressed="false">7</button></div></div>
+      <div class="tseg" id="tb-pax"><button type="button" data-pax="4" aria-pressed="true">4</button><button type="button" data-pax="6" aria-pressed="false">6</button><button type="button" data-pax="7" aria-pressed="false">7</button></div></div>
     <div class="tb-total"><small>por persona</small><b class="num">USD <span id="tb-tot">0</span></b></div>
   </div>
 </nav>
@@ -413,7 +413,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <div class="eyebrow">6 amigos (quizás 7) · 08 → 20 de agosto 2027</div>
+      <div class="eyebrow">4 amigos (3 vuelan juntos desde Buenos Aires) · 08 → 20 de agosto 2027</div>
       <h1><span>Europa</span><span class="stroke">agosto 27</span></h1>
     </div>
     <div class="route-line" aria-label="Recorrido" id="route-line"></div>
@@ -528,7 +528,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <div class="eyebrow rv">Alojamiento</div>
     <h2 class="h2 rv">Dónde dormimos</h2>
-    <p class="lead rv">Precio por persona por toda la estadía en cada ciudad. Para 6 personas calculé los mismos alojamientos divididos entre 6.</p>
+    <p class="lead rv">Precio por persona por toda la estadía en cada ciudad. Calculado para 4 personas. Barcelona y Roma son las reservas ya hechas, divididas entre 4. También se puede ver con 6 o 7.</p>
     <div class="lodges" id="lodges"></div>
   </div>
 </section>
@@ -577,7 +577,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
       </div>
       <div class="panel rv">
         <h3>Ibiza: alternativas</h3>
-        <div class="sub">Total para 6 personas, 2 noches, tarifa sin reembolso (USD, Booking 1/12/2026)</div>
+        <div class="sub">Alternativas para 6 personas, 2 noches, tarifa sin reembolso (USD, Booking 1/12/2026). Para 4: Ibiza Sun, 1 suite de 2 dormitorios, USD 1.174</div>
         <div class="ibz-bars" id="ibz"></div>
       </div>
     </div>
@@ -657,8 +657,8 @@ const ROUTES = {
 };
 // Alojamiento por persona para las noches originales (planilla). Para 6: el mismo lugar dividido entre 6.
 // Totales del grupo en USD (1/12/2026): Barcelona y Roma son las reservas ya hechas en Airbnb; el resto es el precio de hoy en Booking/Airbnb.
-const LODGE_BASE = {bcn:{n:2,t6:1069.45,t7:1069.45}, ibz:{n:2,t6:2000,t7:2178}, rom:{n:3,t6:898.18,t7:898.18}, ams:{n:3,t6:750,t7:885}, par:{n:2,t6:1174,t7:1174}};
-function lodgeExact(id,nights,pax){ const b=LODGE_BASE[id]; const pp = pax===7? b.t7/7 : b.t6/6; return pp*nights/b.n; }
+const LODGE_BASE = {bcn:{n:2,t4:1069.45,t6:1069.45,t7:1069.45}, ibz:{n:2,t4:1174,t6:2000,t7:2178}, rom:{n:3,t4:898.18,t6:898.18,t7:898.18}, ams:{n:3,t4:502,t6:750,t7:885}, par:{n:2,t4:1174,t6:1174,t7:1174}};
+function lodgeExact(id,nights,pax){ const b=LODGE_BASE[id]; const pp = pax===7? b.t7/7 : pax===4? b.t4/4 : b.t6/6; return pp*nights/b.n; }
 function lodgeCity(id,nights,pax){ return Math.round(lodgeExact(id,nights,pax)); }
 let CITIES=[], LEGS=[];
 function applyRoute(){
@@ -710,7 +710,7 @@ const OPTS = {
 const LODGES = {
   bcn:{name:'Best location in BCN · Plaza Catalunya', via:'Airbnb', addr:'Eixample, al lado de Plaça Catalunya',
    status:['good','Reservado'], cancel:'Cancelación gratis hasta el 25/07', sinNote:'Hay que sumar 2 noches a la reserva', url:'https://www.airbnb.com.ar/rooms/10170589', map:[41.38691,2.16872]},
-  ibz:{name:'Ibiza Sun Apartments', via:'Booking', addr:"Deessa Tanit 3, Playa d'en Bossa · para 6: 2 Suite Junior",
+  ibz:{name:'Ibiza Sun Apartments', via:'Booking', addr:"Deessa Tanit 3, Playa d'en Bossa · para 4: 1 suite de 2 dormitorios",
    status:['warn','Falta reservar'], cancel:'Ahora hay tarifa con cancelación gratis hasta el 27/07/2027', url:'https://www.booking.com/hotel/es/ibiza-sun-apartments.es.html', map:[38.8913731,1.4067154]},
   rom:{name:'RomeyourHome @Termini', via:'Airbnb', addr:'Via Nino Bixio 41, Esquilino · 4º piso sin ascensor',
    status:['good','Reservado'], cancel:'Reservado para 7', sinNote:'Reservado del 12 al 15: hay que pasarlo al 14–17', url:'https://www.airbnb.com.ar/rooms/23241909', map:[41.895,12.5095]},
@@ -763,7 +763,7 @@ const FLOJO = {
   D:'La más cara: hoy sale como dos pasajes de ida separados',
   E:'Perdés el último día en París y 4 h de escala en Bogotá',
 };
-const state = {opt:'B', bag:true, pax:6, route:'con'};
+const state = {opt:'B', bag:true, pax:4, route:'con'};
 
 /* ======== utilidades ======== */
 const $ = s => document.querySelector(s);
@@ -1003,7 +1003,7 @@ function drawBudget(){
   countTo($('#fly-tot'), fly);
   $('#fly-ctx').textContent = `Largo USD ${fmt(m.long)}${m.par?` + París → Barcelona USD ${fmt(m.par)}`:''} + dentro de Europa USD ${fmt(legsFly)}. No incluye ${['alojamiento', m.night&&'noche extra', LEGS.some(l=>l.train)&&'Eurostar (tren)'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' ni $1')}.`;
   $('#tot-ctx').innerHTML = `Opción <b>${state.opt}</b> (${o.name}), ${state.bag?'con valija':'solo carry-on'}, <b>${state.pax} personas</b>, ${ROUTES[state.route].label.toLowerCase()}.`
-    + (state.pax===6?' Para 6 calculé los mismos alojamientos divididos entre 6.':'');
+    + (state.pax===4?' Alojamiento calculado para 4 (el vuelo largo es de 3, el cuarto compra aparte).':'');
   const parts=[
     ['Vuelo largo', m.long, '#f3b63b'],
     ['París → BCN + noche extra', m.par+m.night, '#f08a6a'],
@@ -1045,6 +1045,7 @@ function drawLodges(){
         <div><div class="nm">${L.name}</div><div class="addr">${L.addr} · ${L.via}</div></div>
         <div><span class="pill ${sin?'warn':L.status[0]}">${sin?'Cambia la reserva':L.status[1]}</span> <span class="carrier">${sin?L.sinNote:L.cancel}</span></div>
         <div class="pp">
+          <div style="${state.pax===4?'outline:2px solid var(--ink)':''}"><small>4 personas</small><b class="num">USD ${lodgeCity(c.id,c.nights,4)}</b></div>
           <div style="${state.pax===6?'outline:2px solid var(--ink)':''}"><small>6 personas</small><b class="num">USD ${lodgeCity(c.id,c.nights,6)}</b></div>
           <div style="${state.pax===7?'outline:2px solid var(--ink)':''}"><small>7 personas</small><b class="num">USD ${lodgeCity(c.id,c.nights,7)}</b></div>
         </div>
@@ -1085,7 +1086,7 @@ function drawVerdict(){
       <li><span class="ic">⌛</span><span><b>Vuelta</b>: Vueling París (Orly) → Barcelona 17:40 y LATAM Barcelona 23:10 del viernes 20, llegás a Aeroparque 20:00 del sábado 21.</span></li>
       <li><span class="ic">↩</span><span><b>LATAM deja cancelar gratis 24 h</b> si se compra en su web. Si comprás por Despegar, esa regla no aplica.</span></li>
     </ul>
-    <div class="cav"><b>Falta confirmar:</b> si la tarifa de Despegar incluye carry-on o valija. Los tramos de Europa son de Skyscanner y de las aerolíneas (4 pasajeros) del 6/12.</div>
+    <div class="cav"><b>Ojo:</b> el vuelo largo es para 3 (el cuarto lo compra aparte con sus descuentos); los tramos de Europa y el alojamiento, para 4. Falta confirmar si la tarifa de Despegar incluye carry-on o valija. Con 4 pasajeros esa tarifa de LATAM ya no estaba disponible.</div>
     <div class="alt"><b>La C (LEVEL directo)</b> cuesta USD ${fmt(Math.abs(dC))} ${dC>=0?'más':'menos'} que la B por persona y llega 11:40. <b>La E (Avianca)</b> sale USD ${fmt(Math.abs(dE))} ${dE>=0?'menos':'más'}, pero se pierde el último día en París.</div>`;
   const cols=[
     ['Total viaje',k=>tot[k],v=>'USD '+fmt(v),'min'],
