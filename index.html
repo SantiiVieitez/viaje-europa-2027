@@ -681,9 +681,9 @@ const OPTS = {
      carry:{long:1197, par:94, night:0, total:1291}, bag:{long:1197, par:94, night:0, total:1291},
      idaDur:'16h 55m', idaMin:1015, vtaDur:'25h 50m', vtaMin:1550,
      ida:{date:'Sáb 07/08', carrier:'LATAM', nodes:[['AEP','11:45 sáb 07'],['GRU','',"1 escala en San Pablo"],['BCN','09:40 dom 08']]},
-     par:{carrier:'Vueling', when:'jue 19/08', nodes:[['PAR','15:45 jue 19'],['BCN','17:25']], note:'Noche extra en Barcelona (jueves 19). Aeropuerto de París por confirmar'},
+     par:{carrier:'Vueling', when:'vie 20/08', nodes:[['PAR','15:45 vie 20'],['BCN','17:25']], note:'Llegan 17:25 a Barcelona: 5 h 45 min hasta el LATAM de las 23:10. Aeropuerto de París por confirmar'},
      vta:{date:'Vie 20/08', carrier:'LATAM', nodes:[['BCN','23:10 vie 20'],['GRU','',"1 escala en San Pablo"],['AEP','20:00 sáb 21']]},
-     comment:'El vuelo del link de Despegar (búsqueda para 3 pasajeros, 6/12/2026): LATAM con 1 escala por tramo, sale y llega a Aeroparque. Precio USD 1.197 por persona, el más barato de esa búsqueda. La tarifa de Despegar puede no incluir equipaje: al elegirla hay que confirmar si trae carry-on o valija (por eso el precio con valija figura igual). La vuelta llega a Buenos Aires 20:00 del sábado 21. Con este vuelo se duerme una noche extra en Barcelona: se vuela de París a Barcelona el jueves 19 (USD 94 por persona) y se pasa la noche allá (unos USD 50 por persona en Mediterranean Hostel). Esa noche se compensa con una noche menos en París (unos USD 50), por eso el costo extra queda en cero.'},
+     comment:'El vuelo del link de Despegar (búsqueda para 3 pasajeros, 6/12/2026): LATAM con 1 escala por tramo, sale y llega a Aeroparque. Precio USD 1.197 por persona, el más barato de esa búsqueda. La tarifa de Despegar puede no incluir equipaje: al elegirla hay que confirmar si trae carry-on o valija (por eso el precio con valija figura igual). La vuelta llega a Buenos Aires 20:00 del sábado 21. El Vueling París → Barcelona de las 15:45 del viernes 20 (USD 94 por persona) llega 17:25: quedan 5 h 45 min hasta el LATAM de las 23:10. Son pasajes por separado, por eso conviene ese margen.'},
   C:{name:'LEVEL + Vueling', short:'Directo', color:'#d29a12',
      carry:{long:1434, par:99, night:55, total:1588}, bag:{long:1556, par:111, night:55, total:1722},
      idaDur:'12h 35m', idaMin:755, vtaDur:'27h 40m', vtaMin:1660,
@@ -727,7 +727,7 @@ const IBZ = [
 /* Tiempo libre: [día de agosto, hora decimal] llegada al alojamiento y salida */
 const FREE_OPT = {
   A:{bcn:[[8,0.25],'Llegamos 00:15 dom 08 (aterriza 22:45 sáb)'], parEnd:[[19,14.75],'Salimos 14:45 jue 19 (Ryanair 18:45 desde Beauvais)'], back:null},
-  B:{bcn:[[8,11.17],'Llegamos 11:10 dom 08 (aterriza 09:40)'], parEnd:[[19,12.75],'Salimos 12:45 jue 19 (Vueling 15:45)'], back:[[19,19],[20,20.67],'Barcelona: llegamos 19:00 jue 19 y salimos 20:40 vie 20 para el LATAM de las 23:10']},
+  B:{bcn:[[8,11.17],'Llegamos 11:10 dom 08 (aterriza 09:40)'], parEnd:[[20,12.75],'Salimos 12:45 vie 20 (Vueling 15:45)'], back:null},
   C:{bcn:[[8,13.17],'Llegamos 13:10 dom 08 (aterriza 11:40)'], parEnd:[[20,15.17],'Salimos 15:10 vie 20 (Vueling 17:40)'], back:[[20,20.33],[21,5.5],'Noche extra: 20:20 vie 20 hasta el LEVEL 07:55 sáb']},
   D:{bcn:[[8,13.17],'Llegamos 13:10 dom 08 (aterriza 11:40)'], parEnd:[[20,17.17],'Salimos 17:10 vie 20 (SWISS desde CDG 19:40)'], back:null},
   E:{bcn:[[8,10.25],'Llegamos 10:15 dom 08 (aterriza 08:45)'], parEnd:[[20,6],'Salimos 06:00 vie 20 (Avianca 08:55)'], back:null},
@@ -758,7 +758,7 @@ const TRAVEL = {A:2680,B:2565,C:2415,D:1965,E:2465}; // minutos ida + vuelta des
 const STOPS = {A:3,B:3,C:1,D:2,E:2}; // escalas + vuelos extra a BCN
 const FLOJO = {
   A:'La vuelta sale 06:10 de Barcelona: hay que dormir allá el 19 y se pierde un día en París',
-  B:'Vuelta de 25 h 50, y hay que dormir una noche en Barcelona (jueves 19) antes del vuelo de las 23:10',
+  B:'Vuelta de 25 h 50 y solo 5 h 45 entre el Vueling a Barcelona y el LATAM (pasajes separados)',
   C:'Suma una noche en Barcelona y con valija sale cara',
   D:'La más cara: hoy sale como dos pasajes de ida separados',
   E:'Perdés el último día en París y 4 h de escala en Bogotá',
@@ -1081,7 +1081,7 @@ function drawVerdict(){
     <ul>
       <li><span class="ic">$</span><span>Frente a la A (Air France) cuesta <b>USD ${fmt(Math.abs(dA))} ${dA>=0?'más':'menos'}</b> (${state.bag?'con valija':'solo carry-on'}, ${state.pax} personas), te ahorra <b>${Math.round(lessTravelA)} h de viaje</b>, suma <b>${Math.round(gainFreeA)} h libres</b> y no hay vuelo de las 06:10.</span></li>
       <li><span class="ic">✈</span><span><b>Ida: Aeroparque 11:45 del sábado 7, llega a Barcelona 09:40 del domingo 8</b> (16 h 55, una escala en San Pablo).</span></li>
-      <li><span class="ic">⌛</span><span><b>Vuelta</b>: Vueling París → Barcelona 15:45 del jueves 19, noche extra en Barcelona y LATAM 23:10 del viernes 20, llegás a Aeroparque 20:00 del sábado 21.</span></li>
+      <li><span class="ic">⌛</span><span><b>Vuelta</b>: Vueling París → Barcelona 15:45 del viernes 20 (llega 17:25) y LATAM Barcelona 23:10, con 5 h 45 de margen. Llegás a Aeroparque 20:00 del sábado 21.</span></li>
       <li><span class="ic">↩</span><span><b>LATAM deja cancelar gratis 24 h</b> si se compra en su web. Si comprás por Despegar, esa regla no aplica.</span></li>
     </ul>
     <div class="cav"><b>Ojo:</b> el vuelo largo es para 3 (el cuarto lo compra aparte con sus descuentos); los tramos de Europa y el alojamiento, para 4. Falta confirmar si la tarifa de Despegar incluye carry-on o valija. Con 4 pasajeros esa tarifa de LATAM ya no estaba disponible.</div>
