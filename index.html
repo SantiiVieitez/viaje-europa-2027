@@ -169,7 +169,7 @@ section{padding:64px 0}
 /* ---------- VEREDICTO ---------- */
 .verdict{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;margin-top:26px}
 .vcard{background:var(--ink);color:#f4f1ea;border-radius:22px;padding:26px;position:relative;overflow:hidden}
-.vcard::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle,rgba(210,154,18,.6),transparent 70%);animation:glow 4s ease-in-out infinite alternate}
+.vcard::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle,rgba(31,138,91,.6),transparent 70%);animation:glow 4s ease-in-out infinite alternate}
 @keyframes glow{to{transform:scale(1.25) translate(-20px,20px)}}
 .vcard .badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
 .vcard .big{display:flex;gap:16px;align-items:center;margin:14px 0 6px;position:relative}
@@ -466,7 +466,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <div class="eyebrow rv">Vuelos</div>
     <h2 class="h2 rv">Cinco formas de ir y volver</h2>
-    <p class="lead rv">Precios en USD por persona, buscados en Kayak el 1/12/2026 para 6 pasajeros. Elegí la opción, la valija y la cantidad de personas desde la barra de arriba; todo se recalcula.</p>
+    <p class="lead rv">Precios en USD por persona. La opción B es el vuelo de Despegar (6/12/2026, búsqueda para 3 pasajeros); las otras, de Kayak y Skyscanner entre el 1 y el 6/12. Elegí la opción, la valija y la cantidad de personas desde la barra de arriba; todo se recalcula.</p>
 
     <div class="swipe-hint">Deslizá para ver las 5 opciones →</div>
     <div class="opt-tabs" id="opt-tabs" role="group" aria-label="Opción de vuelo"></div>
@@ -609,7 +609,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
 </section>
 
 <footer>
-  <div class="wrap">Datos tomados de la planilla “Viaje Europa agosto 2027 – Presupuesto y links”. Vuelo largo de la opción C actualizado el 6/12/2026 en Skyscanner (6 pasajeros); el resto de los vuelos, del 5/12; alojamiento del 1/12. Algunos precios (opciones C, D y E con valija, ruta sin Ámsterdam, Eurostar y alojamientos) siguen siendo del 1/12 porque las páginas dejaron de responder. Barcelona y Roma son las reservas ya hechas en Airbnb (USD 1.069,45 y 898,18 en total). El Eurostar todavía no está a la venta para agosto 2027 (precio anterior).</div>
+  <div class="wrap">Datos tomados de la planilla “Viaje Europa agosto 2027 – Presupuesto y links”. Vuelo largo de la opción B de Despegar (búsqueda para 3 pasajeros, 6/12/2026); tramos de Europa de Skyscanner y aerolíneas (4 pasajeros, 6/12); el resto de las opciones, del 5/12 y 6/12; alojamiento del 1/12. Algunos precios (opciones C, D y E con valija, ruta sin Ámsterdam, Eurostar y alojamientos) siguen siendo del 1/12 porque las páginas dejaron de responder. Barcelona y Roma son las reservas ya hechas en Airbnb (USD 1.069,45 y 898,18 en total). El Eurostar todavía no está a la venta para agosto 2027 (precio anterior).</div>
 </footer>
 
 <script>
@@ -627,9 +627,9 @@ const ROUTES = {
   con:{label:'Con Ámsterdam', short:'Con AMS', ciudades:'cinco',
     stays:[['bcn',8,10],['ibz',10,12],['rom',12,15],['ams',15,18],['par',18,20]],
     legs:[
-      {day:'Mar 10/08', from:'Barcelona', to:'Ibiza', carrier:'Vueling', how:'Vueling 18:15 → 19:20', mode:'✈', carry:76, bag:54, note:'carry-on estimado: no apareció el de las 18:15 (Vueling 10:00 sale 76, Ryanair 20:15 sale 64)'},
-      {day:'Jue 12/08', from:'Ibiza', to:'Roma (FCO)', carrier:'Vueling', how:'Vueling 10:50 → 12:50', mode:'✈', carry:79, bag:79},
-      {day:'Dom 15/08', from:'Roma', to:'Ámsterdam', carrier:'ITA', how:'ITA 08:30 → 11:00', mode:'✈', carry:107, bag:155, note:'con valija: tarifa con equipaje'},
+      {day:'Mar 10/08', from:'Barcelona', to:'Ibiza', carrier:'Vueling', how:'Vueling 18:15 → 19:20', mode:'✈', carry:76, bag:59, note:'carry-on estimado: no apareció el de las 18:15 (Vueling 10:00 sale 76, Ryanair 20:15 sale 64)'},
+      {day:'Jue 12/08', from:'Ibiza', to:'Roma (FCO)', carrier:'Vueling', how:'Vueling 10:50 → 12:50', mode:'✈', carry:78, bag:80},
+      {day:'Dom 15/08', from:'Roma', to:'Ámsterdam', carrier:'ITA', how:'ITA 08:30 → 11:00', mode:'✈', carry:108, bag:155, note:'con valija: tarifa con equipaje'},
       {day:'Mié 18/08', from:'Ámsterdam', to:'París Nord', carrier:'Eurostar', how:'Eurostar (tren)', mode:'🚆', train:true, carry:39, bag:39, note:'precio anterior: todavía no está a la venta'},
     ],
     free:{bcnEnd:[[10,15.5],'Salimos 15:30 mar 10 (Vueling 18:15)'],
@@ -677,14 +677,14 @@ const OPTS = {
      par:{carrier:'Ryanair', nodes:[['BVA','18:45 jue 19'],['BCN','20:30']], note:'Sale de Beauvais, a ~1h15 de París. Hay que dormir en Barcelona la noche del 19'},
      vta:{date:'Vie 20/08', carrier:'Air France', nodes:[['BCN','06:10 vie 20'],['CDG','',"escala 5h10"],['EZE','22:00 vie 20']]},
      comment:'Air France subió mucho: el 1/12 salía USD 1.040 y hoy USD 1.615 con carry-on (1.762 con valija) en Kayak. Además el único vuelo de vuelta de Air France sale a las 06:10 de Barcelona. Para tomarlo hay que volar de París a Barcelona el jueves 19 (Ryanair desde Beauvais) y dormir allá: se pierde un día en París y suma dos noches extra en Barcelona (la del 7 y la del 19).'},
-  B:{name:'LATAM + Vueling', short:'Escalas de LATAM', color:'#1f8a5b',
-     carry:{long:1334, par:99, night:0, total:1433}, bag:{long:1334, par:111, night:0, total:1445},
-     idaDur:'26h 35m', idaMin:1595, vtaDur:'21h 50m', vtaMin:1310,
-     ida:{date:'Sáb 07/08', carrier:'LATAM', nodes:[['EZE','02:05 sáb 07'],['GRU','',"escala 11h"],['BCN','09:40 dom 08']]},
+  B:{name:'LATAM + Vueling', short:'La elegida (Despegar)', color:'#1f8a5b', rec:true,
+     carry:{long:1197, par:99, night:0, total:1296}, bag:{long:1197, par:111, night:0, total:1308},
+     idaDur:'16h 55m', idaMin:1015, vtaDur:'25h 50m', vtaMin:1550,
+     ida:{date:'Sáb 07/08', carrier:'LATAM', nodes:[['AEP','11:45 sáb 07'],['GRU','',"1 escala en San Pablo"],['BCN','09:40 dom 08']]},
      par:{carrier:'Vueling', nodes:[['ORY','17:40 vie 20'],['BCN','19:20']], note:'Sale de Orly, más cerca del centro'},
-     vta:{date:'Vie 20/08', carrier:'LATAM', nodes:[['BCN','23:10 vie 20'],['GRU','',"escala 7h50"],['BUE','16:00 sáb 21']]},
-     comment:'LATAM con 1 sola escala en San Pablo por tramo. Sin equipaje sale USD 968 (Skyscanner) y 989 (Kayak), pero esa tarifa no incluye ni carry-on. Hoy la ida con carry-on o valija más barata es la de las 02:05 del sábado (USD 1.334 en Kayak, llega 09:40 del domingo, escala larga en San Pablo); la ida de las 11:45 con 1 escala no apareció con equipaje. Vuelta de noche (23:10). LATAM deja cancelar gratis en 24 h si se compra en su web.'},
-  C:{name:'LEVEL + Vueling', short:'Directo', color:'#d29a12', rec:true,
+     vta:{date:'Vie 20/08', carrier:'LATAM', nodes:[['BCN','23:10 vie 20'],['GRU','',"1 escala en San Pablo"],['AEP','20:00 sáb 21']]},
+     comment:'El vuelo del link de Despegar (búsqueda para 3 pasajeros, 6/12/2026): LATAM con 1 escala por tramo, sale y llega a Aeroparque. Precio USD 1.197 por persona, el más barato de esa búsqueda. La tarifa de Despegar puede no incluir equipaje: al elegirla hay que confirmar si trae carry-on o valija (por eso el precio con valija figura igual). La vuelta llega a Buenos Aires 20:00 del sábado 21.'},
+  C:{name:'LEVEL + Vueling', short:'Directo', color:'#d29a12',
      carry:{long:1434, par:99, night:55, total:1588}, bag:{long:1556, par:111, night:55, total:1722},
      idaDur:'12h 35m', idaMin:755, vtaDur:'27h 40m', vtaMin:1660,
      ida:{date:'Sáb 07/08', carrier:'LEVEL', nodes:[['EZE','18:05 sáb 07'],['BCN','11:40 dom 08']]},
@@ -754,16 +754,16 @@ function freeFor(k){
 const freeTotal = k => freeFor(k).reduce((s,r)=>s+r.h,0);
 function fmtH(h){ const q=Math.round(h*4)/4, H=Math.floor(q), M=Math.round((q-H)*60); return M? `${H} h ${M}`:`${H} h`; }
 
-const TRAVEL = {A:2680,B:2905,C:2415,D:1965,E:2465}; // minutos ida + vuelta desde París
+const TRAVEL = {A:2680,B:2565,C:2415,D:1965,E:2465}; // minutos ida + vuelta desde París
 const STOPS = {A:3,B:3,C:1,D:2,E:2}; // escalas + vuelos extra a BCN
 const FLOJO = {
   A:'La vuelta sale 06:10 de Barcelona: hay que dormir allá el 19 y se pierde un día en París',
-  B:'Ida de 26 h con escala larga y hay que volver a Barcelona (Vueling) para el vuelo de las 23:10',
+  B:'Vuelta de 25 h 50 y hay que volver a Barcelona (Vueling) para el vuelo de las 23:10',
   C:'Suma una noche en Barcelona y con valija sale cara',
   D:'La más cara: hoy sale como dos pasajes de ida separados',
   E:'Perdés el último día en París y 4 h de escala en Bogotá',
 };
-const state = {opt:'C', bag:true, pax:6, route:'con'};
+const state = {opt:'B', bag:true, pax:6, route:'con'};
 
 /* ======== utilidades ======== */
 const $ = s => document.querySelector(s);
@@ -1075,17 +1075,18 @@ function drawVerdict(){
   const fr=Object.fromEntries(ks.map(k=>[k,freeTotal(k)]));
   const hm=m=>`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`;
   const cheapest=ks.reduce((a,b)=>tot[a]<=tot[b]?a:b);
-    const dA=tot.C-tot.A, dB=tot.B-tot.C, dE=tot.C-tot.E, lessTravelA=(TRAVEL.A-TRAVEL.C)/60, gainFreeA=fr.C-fr.A;
+    const dA=tot.B-tot.A, dC=tot.C-tot.B, dE=tot.B-tot.E, lessTravelA=(TRAVEL.A-TRAVEL.B)/60, gainFreeA=fr.B-fr.A;
   $('#vcard').innerHTML=`
-    <div class="badge">★ La que más vale la pena</div>
-    <div class="big"><span class="letter" style="background:#d29a12">C</span><h3>LEVEL + Vueling<small>Directo de ida y de vuelta desde Ezeiza</small></h3></div>
+    <div class="badge">★ La elegida</div>
+    <div class="big"><span class="letter" style="background:#1f8a5b">B</span><h3>LATAM + Vueling<small>El vuelo de la búsqueda de Despegar, 1 escala por tramo desde Aeroparque</small></h3></div>
     <ul>
-      <li><span class="ic">$</span><span>Frente a la A (Air France) cuesta <b>USD ${fmt(Math.abs(dA))} ${dA>=0?'más':'menos'}</b> (${state.bag?'con valija':'solo carry-on'}, ${state.pax} personas), te ahorra <b>${Math.round(lessTravelA)} h de viaje</b>, suma <b>${Math.round(gainFreeA)} h libres</b> y no hay vuelo de las 06:10 ni se pierde un día en París.</span></li>
-      <li><span class="ic">✈</span><span><b>Directo a Barcelona: 12 h 35</b>. Sale de Ezeiza 18:05 del sábado y llega 11:40 del domingo, sin escalas ni conexiones que perder.</span></li>
-      <li><span class="ic">⌛</span><span><b>Vuelta directa</b>: Vueling París → Barcelona 17:40, noche en Barcelona (ya está sumada) y LEVEL 07:55 del sábado 21, llegás a Ezeiza 16:20.</span></li>
+      <li><span class="ic">$</span><span>Frente a la A (Air France) cuesta <b>USD ${fmt(Math.abs(dA))} ${dA>=0?'más':'menos'}</b> (${state.bag?'con valija':'solo carry-on'}, ${state.pax} personas), te ahorra <b>${Math.round(lessTravelA)} h de viaje</b>, suma <b>${Math.round(gainFreeA)} h libres</b> y no hay vuelo de las 06:10.</span></li>
+      <li><span class="ic">✈</span><span><b>Ida: Aeroparque 11:45 del sábado 7, llega a Barcelona 09:40 del domingo 8</b> (16 h 55, una escala en San Pablo).</span></li>
+      <li><span class="ic">⌛</span><span><b>Vuelta</b>: Vueling París (Orly) → Barcelona 17:40 y LATAM Barcelona 23:10 del viernes 20, llegás a Aeroparque 20:00 del sábado 21.</span></li>
+      <li><span class="ic">↩</span><span><b>LATAM deja cancelar gratis 24 h</b> si se compra en su web. Si comprás por Despegar, esa regla no aplica.</span></li>
     </ul>
-    <div class="cav"><b>La B (LATAM)</b> cuesta <b>USD ${fmt(Math.abs(dB))} ${dB>=0?'más':'menos'}</b> que la C por persona, pero la ida tarda 26 h con una escala larga en San Pablo.</div>
-    <div class="alt"><b>La A (Air France)</b> hoy es la más cara de las baratas y la vuelta sale 06:10 de Barcelona (hay que dormir allá el jueves 19). <b>La E (Avianca)</b> sale USD ${fmt(Math.abs(dE))} ${dE>=0?'menos':'más'}, con valija incluida, pero se pierde el último día en París.</div>`;
+    <div class="cav"><b>Falta confirmar:</b> si la tarifa de Despegar incluye carry-on o valija. Los tramos de Europa son de Skyscanner y de las aerolíneas (4 pasajeros) del 6/12.</div>
+    <div class="alt"><b>La C (LEVEL directo)</b> cuesta USD ${fmt(Math.abs(dC))} ${dC>=0?'más':'menos'} que la B por persona y llega 11:40. <b>La E (Avianca)</b> sale USD ${fmt(Math.abs(dE))} ${dE>=0?'menos':'más'}, pero se pierde el último día en París.</div>`;
   const cols=[
     ['Total viaje',k=>tot[k],v=>'USD '+fmt(v),'min'],
     ['Horas libres',k=>fr[k],v=>Math.round(v)+' h','max'],
@@ -1094,7 +1095,7 @@ function drawVerdict(){
   ];
   let h='<thead><tr><th>Opción</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'<th style="text-align:left">Punto flojo</th></tr></thead><tbody>';
   ks.forEach(k=>{
-    h+=`<tr class="${k==='C'?'sel':''}"><td><span class="lt" style="background:${OPTS[k].color}">${k}</span>${OPTS[k].name.split(' + ')[0]}</td>`;
+    h+=`<tr class="${k==='B'?'sel':''}"><td><span class="lt" style="background:${OPTS[k].color}">${k}</span>${OPTS[k].name.split(' + ')[0]}</td>`;
     cols.forEach(([,f,fm,dir])=>{
       const vals=ks.map(f), v=f(k), best=dir==='min'?Math.min(...vals):Math.max(...vals), worst=dir==='min'?Math.max(...vals):Math.min(...vals);
       h+=`<td class="num ${v===best?'best':v===worst?'worst':''}">${fm(v)}</td>`;
