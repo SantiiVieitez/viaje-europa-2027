@@ -582,4 +582,64 @@ th{font-weight:600;letter-spacing:.04em}
 footer{background:transparent;color:var(--muted);font-size:13px;padding:40px 0 56px;border-top:1px solid var(--line)}
 @media (max-width:640px){section{padding:56px 0}.lead{font-size:17px}.hero-inner{padding:64px 20px 48px}}
 </style>
+<style id="glass">
+/* ===== Liquid Glass (solo en la capa de controles y navegación, no en el contenido) ===== */
+:root{
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.52));
+  --glass-edge:rgba(255,255,255,.65);
+  --glass-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.06),inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);
+}
+.glassy,.topbar .tb-in,.glassnav,.btn,.cd,.route-line .chip{
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+}
+/* barra superior flotante */
+.topbar{position:sticky;top:0;background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 12px;pointer-events:none}
+.topbar .tb-in{pointer-events:auto;max-width:760px;margin:0 auto;padding:7px 14px;border-radius:999px;background:var(--glass-bg);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);overflow:visible}
+.tseg{background:rgba(0,0,0,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.tseg button[aria-pressed="true"]{background:linear-gradient(#fff,rgba(255,255,255,.88));box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.08)}
+.tsw .swt{box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.tsw .knob{background:linear-gradient(#fff,#f1f1f4);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.28)}
+@media (max-width:640px){.topbar{padding:8px 10px}.topbar .tb-in{border-radius:26px;padding:6px 12px}}
+
+/* botones */
+.btn{background:rgba(255,255,255,.6);color:var(--accent);border:1px solid var(--glass-edge);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.08)}
+.btn:hover{background:rgba(255,255,255,.8)}
+.btn.solid{color:#fff;background:linear-gradient(rgba(64,160,255,.95),rgba(0,113,227,.95));border-color:rgba(255,255,255,.35);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 4px 14px rgba(0,113,227,.35)}
+.btn.solid:hover{background:linear-gradient(rgba(84,172,255,.97),rgba(10,122,240,.97))}
+.btn:active{transform:scale(.97)}
+
+/* hero: tiles de vidrio claro sobre fondo negro */
+.cd,.route-line .chip{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px rgba(0,0,0,.35)}
+
+/* navegación flotante inferior */
+.glassnav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--glass-bg);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);max-width:calc(100% - 20px)}
+.glassnav a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.glassnav a.on{background:linear-gradient(#fff,rgba(255,255,255,.85));color:var(--accent);box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(0,0,0,.18)}
+@media (max-width:430px){.glassnav a{padding:9px 10px;font-size:12.5px}}
+footer{padding-bottom:110px}
+
+/* itinerario de vuelos, más limpio (sobre todo en celular) */
+#itin h3{font-size:24px;font-weight:700}
+#itin .trip{margin-top:26px}
+.trip-h b{font-size:16px;font-weight:600;text-transform:none;letter-spacing:-.01em}
+.trip-h span{font-size:14px}
+.trip-h .dur{font-size:15px;font-weight:600}
+.track{margin:16px 0 8px}
+.node .dot{width:12px;height:12px;border:0;background:var(--ink);box-shadow:none}
+.node.mid .dot{background:var(--accent);box-shadow:none}
+.node .code{font-family:var(--f-body);font-weight:700;font-size:15px;letter-spacing:.02em}
+.node .t{font-size:13px}
+.node .lay{background:rgba(0,113,227,.1);color:var(--accent);font-weight:600}
+.seg-line{height:2px;margin-top:5px;background:#d2d2d7;background-image:none;animation:none}
+.seg-line .pl{animation:none;left:50%;top:-8px;transform:translateX(-50%);font-size:13px;color:var(--muted);background:#fff;padding:0 6px;line-height:16px}
+.seg-line.train{background:repeating-linear-gradient(90deg,#d2d2d7 0 4px,transparent 4px 8px)}
+
+@media (prefers-reduced-transparency:reduce){
+  .topbar .tb-in,.glassnav,.btn,.cd,.route-line .chip{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff!important}
+  .cd,.route-line .chip{background:#2c2c2e!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar .tb-in,.glassnav{background:rgba(255,255,255,.96)}
+}
+</style>
 </body></html>
