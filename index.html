@@ -685,6 +685,12 @@ body .lodge .links{gap:10px}
 .topbar.dark .tseg button[aria-pressed="true"]{background:#fff;color:#1d1d1f}
 .topbar.dark .tsw[aria-checked="false"] .swt{background:rgba(255,255,255,.22)}
 </style>
+<style id="ls-fix">
+.free-total small,.fr .h small,.big-total .ctx,.fly-total .fv small,.stop .n small,.lodge .pp small{letter-spacing:0!important}
+.free-total small{line-height:1.35;font-weight:500;margin-top:10px}
+.fr .h{white-space:nowrap}
+@media (max-width:640px){.fr{grid-template-columns:1fr 104px}.fr .h{font-size:24px}}
+</style>
 <nav class="glassnav" aria-label="Secciones">
   <span class="lens" aria-hidden="true"></span><a href="#ruta">Ruta</a><a href="#vuelos">Vuelos</a><a href="#presupuesto">Costos</a><a href="#alojamiento">Dormir</a><a href="#info">Info</a>
 </nav>
