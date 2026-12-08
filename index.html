@@ -267,6 +267,11 @@ section{padding:64px 0}
 .big-total .ctx{font-size:15px;opacity:.8;max-width:34ch;padding-bottom:10px}
 .stack{display:flex;height:54px;border-radius:14px;overflow:hidden;margin-top:28px;background:rgba(255,255,255,.06)}
 .stack div{transition:flex-grow 1s cubic-bezier(.2,.8,.2,1),padding .4s;min-width:0;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;color:#121a3a}
+.fly-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;margin-top:22px;padding:16px 20px;border:1px solid rgba(255,255,255,.18);border-radius:16px}
+.fly-total b{display:block;font-size:18px}
+.fly-total small{display:block;font-size:13px;opacity:.7;max-width:48ch}
+.fly-total .fv{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1;color:var(--sun)}
+.fly-total .fv small{font-family:var(--f-body);font-weight:600;margin-top:4px}
 .stack-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;margin-top:16px}
 .sk{display:flex;gap:10px;align-items:center;font-size:14px}
 .sk i{width:14px;height:14px;border-radius:4px;flex:none}
@@ -499,6 +504,10 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
     <div class="big-total">
       <div class="v num"><sup>USD</sup><span id="tot">0</span></div>
       <div class="ctx" id="tot-ctx"></div>
+    </div>
+    <div class="fly-total">
+      <div><b>Solo vuelos</b><small id="fly-ctx"></small></div>
+      <div class="fv num">USD <span id="fly-tot">0</span><small>por persona</small></div>
     </div>
     <div class="stack" id="stack"></div>
     <div class="stack-key" id="stack-key"></div>
@@ -912,6 +921,11 @@ function drawItin(){
 function drawBudget(){
   const o=OPTS[state.opt], m=o[mode()], total=tripTotal(state.opt);
   countTo($('#tot'), total);
+  // Solo pasajes de avión: sin noche extra, trenes ni alojamiento
+  const legsFly = LEGS.filter(l=>!l.train).reduce((s,l)=>s+l[mode()],0);
+  const fly = m.long + m.par + legsFly;
+  countTo($('#fly-tot'), fly);
+  $('#fly-ctx').textContent = `Largo USD ${fmt(m.long)}${m.par?` + ${o.par.from||'París'} → Barcelona USD ${fmt(m.par)}`:''} + dentro de Europa USD ${fmt(legsFly)}. No incluye ${['alojamiento', m.night&&'noche extra', LEGS.some(l=>l.train)&&'Eurostar (tren)'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' ni $1')}.`;
   $('#tot-ctx').innerHTML = `Opción <b>${state.opt}</b> (${o.name.toLowerCase()}), ${state.bag?'con valija':'solo carry-on'}, <b>${state.pax} personas</b>, ${ROUTES[state.route].label.toLowerCase()}.`
     + (state.pax===4?' Alojamiento para 4 (el vuelo largo es de 3, el cuarto compra aparte).':state.pax===5?' Alojamiento para 5 (el vuelo largo es de 3, los otros dos compran aparte).':'');
   const parts=[
