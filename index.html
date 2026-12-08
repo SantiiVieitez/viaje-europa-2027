@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europa agosto 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: hero nocturno con vuelo animado → mapa de ruta → comparador de vuelos → presupuesto → alojamiento → datos útiles */
@@ -180,7 +177,7 @@ section{padding:64px 0}
 .vcard li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
 .vcard li b{color:#fff}
 .vcard li .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:13px}
-.vcard .cav{margin-top:18px;font-size:13px;background:rgba(243,182,59,.12);border:1px solid rgba(243,182,59,.35);border-radius:12px;padding:10px 12px;position:relative}
+.vcard .cav{margin-top:18px;font-size:13px;background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.35);border-radius:12px;padding:10px 12px;position:relative}
 .vcard .alt{margin-top:12px;font-size:13px;opacity:.8;position:relative}
 .vtable td,.vtable th{padding:10px 8px;text-align:right}
 .vtable td:first-child,.vtable th:first-child{text-align:left;white-space:nowrap}
@@ -622,16 +619,114 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
   <div class="wrap">Datos de la planilla “Viaje Europa agosto 2027 – Presupuesto y links”. Tramos de Europa de Skyscanner y de las aerolíneas (4 pasajeros, 6/12); el Eurostar todavía no está a la venta, USD 39 es de referencia. Alojamiento de Booking y Airbnb (6/12). Los precios pueden cambiar.</div>
 </footer>
 
+<style id="apple">
+/* ===== Estética tipo Apple: sistema tipográfico, grises neutros, un solo acento azul ===== */
+:root{
+  --ink:#1d1d1f; --ink-2:#2d2d30; --paper:#f5f5f7; --card:#ffffff; --line:#e5e5ea; --muted:#6e6e73;
+  --accent:#0071e3; --sun:#2997ff; --good:#248a3d; --warn:#a15c00; --bad:#d70015;
+  --bcn:#1d1d1f; --ibz:#1d1d1f; --rom:#1d1d1f; --ams:#1d1d1f; --par:#1d1d1f;
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+body{background:var(--paper);letter-spacing:-.011em;font-size:17px;line-height:1.47}
+h1,h2,h3{letter-spacing:-.022em}
+section{padding:88px 0}
+.wrap{max-width:1080px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.h2{font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em}
+.lead{font-size:19px;line-height:1.42;color:var(--muted);max-width:60ch}
+
+/* barra superior: vidrio esmerilado */
+.topbar{background:rgba(251,251,253,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.08)}
+.tb-brand{color:var(--ink);font-weight:600;font-size:17px}
+.tb-lbl{opacity:1;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.tseg{background:rgba(0,0,0,.06)}
+.tseg button{color:var(--muted)}
+.tseg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.tsw .swt{background:#e5e5ea}
+.tsw[aria-checked="true"] .swt{background:#34c759}
+.tsw .knob{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tb-total small{opacity:1;color:var(--muted);letter-spacing:.04em}
+.tb-total b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{background:#000;color:#f5f5f7}
+.hero canvas{opacity:.55}
+.hero-inner{padding:96px 20px 72px}
+.hero .eyebrow{color:rgba(245,245,247,.6)}
+.hero h1{font-weight:700;letter-spacing:-.04em;line-height:.98}
+.hero h1 .stroke{-webkit-text-stroke:0;background:linear-gradient(90deg,#2997ff,#8ac4ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.route-line .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:500}
+.cd{background:rgba(255,255,255,.07);border:0;border-radius:18px}
+.cd b{font-weight:600}
+.hero-meta{opacity:1;color:rgba(245,245,247,.7)}
+.hero-meta a{color:#2997ff;font-weight:500;text-decoration:none}
+
+/* tarjetas: blancas, sin borde, sombra mínima */
+.panel,.stop,.fr,.lodge{background:#fff;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
+.panel{padding:28px}
+.lodge:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.lodge .top{background:transparent!important;color:var(--ink);padding:22px 22px 4px}
+.lodge .top::after{display:none}
+.lodge .top small{color:var(--muted);font-weight:500;opacity:1;font-size:13px}
+.lodge .top h3{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.lodge .body{padding:10px 22px 22px}
+.lodge .pp div{background:var(--paper);border-radius:14px;outline:0!important}
+.note,.ret-gap div{background:var(--paper)!important;border:0!important;border-radius:14px}
+.stop .bar{background:#d2d2d7!important;width:4px}
+.stop .n{font-weight:700}
+.day{background:#fff!important;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:600}
+.day small{color:var(--muted);opacity:1}
+.fr .tr{background:#ececf0}
+.fr .tr i{background:var(--accent)!important}
+.fr .chips span,.stop .free-h{background:var(--paper)}
+.fr .h,.free-total{font-weight:700}
+.free-total{letter-spacing:-.04em}
+
+/* mapa */
+.map-card{background:#1d1d1f;border-radius:24px}
+.city-lbl{font-weight:600}
+
+/* botones tipo pastilla */
+.btn{border:0;background:rgba(0,113,227,.1);color:var(--accent);border-radius:980px;padding:9px 16px;font-weight:500;font-size:14px;transition:background .2s}
+.btn:hover{background:rgba(0,113,227,.18)}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:#0077ed}
+.pill{font-weight:600}
+.pill.good{background:#e3f5e8}.pill.warn{background:#fdefd6}.pill.bad{background:#fde4e6}
+
+/* línea de la vuelta */
+.ret-tl li::before{background:#d2d2d7!important}
+.ret-tl .tb::before{background:var(--accent)!important;border:3px solid #fff!important;box-shadow:0 0 0 1.5px var(--accent)!important}
+.ret-tl .tt b{font-weight:600}
+.ret-gap b{font-weight:700}
+
+/* presupuesto: negro con acento azul */
+.budget{background:#000;color:#f5f5f7}
+.budget .eyebrow{color:rgba(245,245,247,.6)}
+.budget .lead{color:rgba(245,245,247,.65)}
+.big-total .v{font-weight:700;letter-spacing:-.05em}
+.fly-total{border:0;background:#1d1d1f;border-radius:20px}
+.fly-total .fv{color:#2997ff;font-weight:700}
+.stack{border-radius:16px;background:#1d1d1f}
+.stack div{color:#000;font-weight:600}
+
+/* tablas */
+th{font-weight:600;letter-spacing:.04em}
+.tseg button,.btn{font-family:var(--f-body)}
+footer{background:transparent;color:var(--muted);font-size:13px;padding:40px 0 56px;border-top:1px solid var(--line)}
+@media (max-width:640px){section{padding:56px 0}.lead{font-size:17px}.hero-inner{padding:64px 20px 48px}}
+</style>
 <script>
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ======== DATOS (de la planilla) ======== */
 const CITY = {
-  bcn:{name:'Barcelona', color:'var(--bcn)', hex:'#ee5a36', lat:41.387, lon:2.169},
-  ibz:{name:'Ibiza', color:'var(--ibz)', hex:'#ee5a36', lat:38.891, lon:1.407},
-  rom:{name:'Roma', color:'var(--rom)', hex:'#ee5a36', lat:41.895, lon:12.50},
-  ams:{name:'Ámsterdam', color:'var(--ams)', hex:'#ee5a36', lat:52.37, lon:4.90},
-  par:{name:'París', color:'var(--par)', hex:'#ee5a36', lat:48.863, lon:2.335},
+  bcn:{name:'Barcelona', color:'var(--bcn)', hex:'#2997ff', lat:41.387, lon:2.169},
+  ibz:{name:'Ibiza', color:'var(--ibz)', hex:'#2997ff', lat:38.891, lon:1.407},
+  rom:{name:'Roma', color:'var(--rom)', hex:'#2997ff', lat:41.895, lon:12.50},
+  ams:{name:'Ámsterdam', color:'var(--ams)', hex:'#2997ff', lat:52.37, lon:4.90},
+  par:{name:'París', color:'var(--par)', hex:'#2997ff', lat:48.863, lon:2.335},
 };
 const ROUTES = {
   rev:{label:'Ruta al revés', short:'Al revés', ciudades:'cinco',
@@ -770,7 +865,7 @@ function tripTotal(k){ const rk=routeOf(k); return OPTS[k][mode()].total + ROUTE
     for(const s of stars){ x.globalAlpha=.25+.35*Math.sin(t*1.5+s.p)**2; x.fillStyle='#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); }
     x.globalAlpha=1;
     // ruta punteada que fluye
-    x.setLineDash([2,9]); x.lineDashOffset=-t*30; x.strokeStyle='rgba(243,182,59,.55)'; x.lineWidth=2;
+    x.setLineDash([2,9]); x.lineDashOffset=-t*30; x.strokeStyle='rgba(41,151,255,.55)'; x.lineWidth=2;
     x.beginPath(); for(let i=0;i<=80;i++){const p=arc(i/80); i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y);} x.stroke(); x.setLineDash([]);
     // aviones
     for(let j=0;j<2;j++){
@@ -785,8 +880,8 @@ function tripTotal(k){ const rk=routeOf(k); return OPTS[k][mode()].total + ROUTE
     }
     // puntos origen/destino
     [[arc(0),'BUE'],[arc(1),'BCN']].forEach(([p,l])=>{
-      x.fillStyle='#f3b63b'; x.beginPath(); x.arc(p.x,p.y,4,0,7); x.fill();
-      x.strokeStyle='rgba(243,182,59,'+(.6-((t%2)/2)*.6)+')'; x.lineWidth=2; x.beginPath(); x.arc(p.x,p.y,4+(t%2)*10,0,7); x.stroke();
+      x.fillStyle='#2997ff'; x.beginPath(); x.arc(p.x,p.y,4,0,7); x.fill();
+      x.strokeStyle='rgba(41,151,255,'+(.6-((t%2)/2)*.6)+')'; x.lineWidth=2; x.beginPath(); x.arc(p.x,p.y,4+(t%2)*10,0,7); x.stroke();
       x.fillStyle='rgba(255,255,255,.7)'; x.font='600 11px ui-monospace,monospace'; x.fillText(l,p.x+8,p.y-8);
     });
     if(!REDUCED) requestAnimationFrame(frame);
@@ -929,10 +1024,10 @@ function drawBudget(){
   $('#tot-ctx').innerHTML = `Opción <b>${state.opt}</b> (${o.name.toLowerCase()}), ${state.bag?'con valija':'solo carry-on'}, <b>${state.pax} personas</b>, ${ROUTES[state.route].label.toLowerCase()}.`
     + (state.pax===4?' Alojamiento para 4 (el vuelo largo es de 3, el cuarto compra aparte).':state.pax===5?' Alojamiento para 5 (el vuelo largo es de 3, los otros dos compran aparte).':'');
   const parts=[
-    ['Vuelo largo', m.long, '#f3b63b'],
-    [(o.par?o.par.from:'París')+' → Barcelona', m.par+m.night, '#f6c966'],
-    ['Tramos dentro de Europa', EUsum(mode()), '#f9db96'],
-    [`Alojamiento (${state.opt==='C'?14:12} noches)`, lodgeTotal(state.pax), '#fbeac2'],
+    ['Vuelo largo', m.long, '#2997ff'],
+    [(o.par?o.par.from:'París')+' → Barcelona', m.par+m.night, '#64b5ff'],
+    ['Tramos dentro de Europa', EUsum(mode()), '#9fcfff'],
+    [`Alojamiento (${state.opt==='C'?14:12} noches)`, lodgeTotal(state.pax), '#d2e9ff'],
   ];
   const st=$('#stack');
   if(!st.children.length) parts.forEach(p=>st.insertAdjacentHTML('beforeend',`<div style="background:${p[2]};flex-grow:0"></div>`));

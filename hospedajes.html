@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Más hospedajes por ciudad · Europa agosto 27</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: hero nocturno con vuelo animado → mapa de ruta → comparador de vuelos → presupuesto → alojamiento → datos útiles */
@@ -487,4 +484,102 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
         <div class="links"><a class="btn solid" href="https://www.airbnb.com.ar/rooms/13338108?check_in=2027-08-18&check_out=2027-08-20&adults=5" target="_blank" rel="noopener">Ver en Airbnb ↗</a></div></div></article>
   </div></div></section>
 <footer><div class="wrap">Fecha de búsqueda: diciembre de 2026. Los alojamientos pueden cambiar de disponibilidad y de precio.</div></footer>
+<style id="apple">
+/* ===== Estética tipo Apple: sistema tipográfico, grises neutros, un solo acento azul ===== */
+:root{
+  --ink:#1d1d1f; --ink-2:#2d2d30; --paper:#f5f5f7; --card:#ffffff; --line:#e5e5ea; --muted:#6e6e73;
+  --accent:#0071e3; --sun:#2997ff; --good:#248a3d; --warn:#a15c00; --bad:#d70015;
+  --bcn:#1d1d1f; --ibz:#1d1d1f; --rom:#1d1d1f; --ams:#1d1d1f; --par:#1d1d1f;
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+body{background:var(--paper);letter-spacing:-.011em;font-size:17px;line-height:1.47}
+h1,h2,h3{letter-spacing:-.022em}
+section{padding:88px 0}
+.wrap{max-width:1080px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.h2{font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em}
+.lead{font-size:19px;line-height:1.42;color:var(--muted);max-width:60ch}
+
+/* barra superior: vidrio esmerilado */
+.topbar{background:rgba(251,251,253,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.08)}
+.tb-brand{color:var(--ink);font-weight:600;font-size:17px}
+.tb-lbl{opacity:1;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.tseg{background:rgba(0,0,0,.06)}
+.tseg button{color:var(--muted)}
+.tseg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.tsw .swt{background:#e5e5ea}
+.tsw[aria-checked="true"] .swt{background:#34c759}
+.tsw .knob{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tb-total small{opacity:1;color:var(--muted);letter-spacing:.04em}
+.tb-total b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{background:#000;color:#f5f5f7}
+.hero canvas{opacity:.55}
+.hero-inner{padding:96px 20px 72px}
+.hero .eyebrow{color:rgba(245,245,247,.6)}
+.hero h1{font-weight:700;letter-spacing:-.04em;line-height:.98}
+.hero h1 .stroke{-webkit-text-stroke:0;background:linear-gradient(90deg,#2997ff,#8ac4ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.route-line .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:500}
+.cd{background:rgba(255,255,255,.07);border:0;border-radius:18px}
+.cd b{font-weight:600}
+.hero-meta{opacity:1;color:rgba(245,245,247,.7)}
+.hero-meta a{color:#2997ff;font-weight:500;text-decoration:none}
+
+/* tarjetas: blancas, sin borde, sombra mínima */
+.panel,.stop,.fr,.lodge{background:#fff;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
+.panel{padding:28px}
+.lodge:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.lodge .top{background:transparent!important;color:var(--ink);padding:22px 22px 4px}
+.lodge .top::after{display:none}
+.lodge .top small{color:var(--muted);font-weight:500;opacity:1;font-size:13px}
+.lodge .top h3{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.lodge .body{padding:10px 22px 22px}
+.lodge .pp div{background:var(--paper);border-radius:14px;outline:0!important}
+.note,.ret-gap div{background:var(--paper)!important;border:0!important;border-radius:14px}
+.stop .bar{background:#d2d2d7!important;width:4px}
+.stop .n{font-weight:700}
+.day{background:#fff!important;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:600}
+.day small{color:var(--muted);opacity:1}
+.fr .tr{background:#ececf0}
+.fr .tr i{background:var(--accent)!important}
+.fr .chips span,.stop .free-h{background:var(--paper)}
+.fr .h,.free-total{font-weight:700}
+.free-total{letter-spacing:-.04em}
+
+/* mapa */
+.map-card{background:#1d1d1f;border-radius:24px}
+.city-lbl{font-weight:600}
+
+/* botones tipo pastilla */
+.btn{border:0;background:rgba(0,113,227,.1);color:var(--accent);border-radius:980px;padding:9px 16px;font-weight:500;font-size:14px;transition:background .2s}
+.btn:hover{background:rgba(0,113,227,.18)}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:#0077ed}
+.pill{font-weight:600}
+.pill.good{background:#e3f5e8}.pill.warn{background:#fdefd6}.pill.bad{background:#fde4e6}
+
+/* línea de la vuelta */
+.ret-tl li::before{background:#d2d2d7!important}
+.ret-tl .tb::before{background:var(--accent)!important;border:3px solid #fff!important;box-shadow:0 0 0 1.5px var(--accent)!important}
+.ret-tl .tt b{font-weight:600}
+.ret-gap b{font-weight:700}
+
+/* presupuesto: negro con acento azul */
+.budget{background:#000;color:#f5f5f7}
+.budget .eyebrow{color:rgba(245,245,247,.6)}
+.budget .lead{color:rgba(245,245,247,.65)}
+.big-total .v{font-weight:700;letter-spacing:-.05em}
+.fly-total{border:0;background:#1d1d1f;border-radius:20px}
+.fly-total .fv{color:#2997ff;font-weight:700}
+.stack{border-radius:16px;background:#1d1d1f}
+.stack div{color:#000;font-weight:600}
+
+/* tablas */
+th{font-weight:600;letter-spacing:.04em}
+.tseg button,.btn{font-family:var(--f-body)}
+footer{background:transparent;color:var(--muted);font-size:13px;padding:40px 0 56px;border-top:1px solid var(--line)}
+@media (max-width:640px){section{padding:56px 0}.lead{font-size:17px}.hero-inner{padding:64px 20px 48px}}
+</style>
 </body></html>
