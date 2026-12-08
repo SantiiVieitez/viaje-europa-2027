@@ -615,8 +615,21 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
   </div>
 </section>
 
+<style id="glassnav-drag">
+.glassnav{position:fixed;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.glassnav a{position:relative;z-index:1;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
+.glassnav a.on{background:none!important;box-shadow:none!important}
+.glassnav .lens{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.98),rgba(255,255,255,.82));
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.08);
+  transition:transform .38s cubic-bezier(.3,1.35,.5,1),width .38s cubic-bezier(.3,1.35,.5,1)}
+.glassnav.drag{cursor:grabbing}
+.glassnav.drag .lens{transition:width .2s;background:linear-gradient(rgba(255,255,255,1),rgba(255,255,255,.9));box-shadow:inset 0 1.5px 0 #fff,0 4px 14px rgba(0,0,0,.25),0 12px 28px rgba(0,0,0,.12)}
+.glassnav.drag a.on{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.glassnav .lens{transition:none}}
+</style>
 <nav class="glassnav" aria-label="Secciones">
-  <a href="#ruta">Ruta</a><a href="#vuelos">Vuelos</a><a href="#presupuesto">Costos</a><a href="#alojamiento">Dormir</a><a href="#info">Info</a>
+  <span class="lens" aria-hidden="true"></span><a href="#ruta">Ruta</a><a href="#vuelos">Vuelos</a><a href="#presupuesto">Costos</a><a href="#alojamiento">Dormir</a><a href="#info">Info</a>
 </nav>
 <footer>
   <div class="wrap">Datos de la planilla “Viaje Europa agosto 2027 – Presupuesto y links”. Tramos de Europa de Skyscanner y de las aerolíneas (4 pasajeros, 6/12); el Eurostar todavía no está a la venta, USD 39 es de referencia. Alojamiento de Booking y Airbnb (6/12). Los precios pueden cambiar.</div>
@@ -1213,16 +1226,72 @@ if(io) io.observe($('#map'));
 </script>
 <script>
 (function(){
-  const links=[...document.querySelectorAll('.glassnav a')];
-  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
-  const secs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
-  function set(){
-    let cur=null; const y=innerHeight*0.35;
-    secs.forEach(s=>{ if(s.getBoundingClientRect().top<=y) cur=s.id; });
-    links.forEach(a=>a.classList.toggle('on', cur && map.get(cur)===a));
+  const nav=document.querySelector('.glassnav'), lens=nav.querySelector('.lens');
+  const links=[...nav.querySelectorAll('a')];
+  const secOf=a=>document.getElementById(a.getAttribute('href').slice(1));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=null, dragging=false, moved=false, startX=0, lastScroll=0;
+  function place(a, cx){
+    // la lente se centra en el link activo, o sigue al dedo mientras se arrastra
+    const w=a.offsetWidth+(dragging?10:0);
+    let x=a.offsetLeft-(dragging?5:0);
+    if(dragging&&cx!=null){ x=Math.min(Math.max(cx-w/2,0),nav.clientWidth-w); }
+    lens.style.width=w+'px'; lens.style.transform='translateX('+x+'px)';
   }
-  addEventListener('scroll',set,{passive:true}); set();
-  links.forEach(a=>a.addEventListener('click',e=>{ const t=document.querySelector(a.getAttribute('href')); if(t){ e.preventDefault(); t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }}));
+  function select(a, cx){
+    if(!a) return;
+    if(cur!==a){ cur=a; links.forEach(l=>l.classList.toggle('on',l===a)); }
+    place(a,cx);
+  }
+  function go(a, smooth){
+    const t=secOf(a); if(!t) return;
+    const y=t.getBoundingClientRect().top+scrollY-64;
+    lastScroll=Date.now();
+    scrollTo({top:Math.max(0,y),behavior:(smooth&&!reduced)?'smooth':'auto'});
+  }
+  function linkAt(x){
+    const r=nav.getBoundingClientRect();
+    let best=links[0],d=1e9;
+    links.forEach(l=>{const b=l.getBoundingClientRect(),c=(b.left+b.right)/2,dd=Math.abs(c-x); if(dd<d){d=dd;best=l;}});
+    return best;
+  }
+  function sync(){
+    if(dragging||Date.now()-lastScroll<700) return;
+    let found=null; const y=innerHeight*0.35;
+    links.forEach(l=>{const s=secOf(l); if(s&&s.getBoundingClientRect().top<=y) found=l;});
+    if(found) select(found); else { cur=null; links.forEach(l=>l.classList.remove('on')); lens.style.width='0px'; }
+  }
+  nav.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    dragging=true; moved=false; startX=e.clientX; nav.classList.add('drag');
+    try{nav.setPointerCapture(e.pointerId);}catch(_){}
+    const a=linkAt(e.clientX); const r=nav.getBoundingClientRect();
+    select(a,e.clientX-r.left);
+  });
+  nav.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    if(Math.abs(e.clientX-startX)>4) moved=true;
+    const r=nav.getBoundingClientRect(), a=linkAt(e.clientX), changed=(a!==cur);
+    select(a,e.clientX-r.left);
+    if(moved&&changed) go(a,false);   // al deslizar, la página salta a la sección en vivo
+  });
+  function end(e){
+    if(!dragging) return;
+    dragging=false; nav.classList.remove('drag');
+    const a=linkAt(e.clientX);
+    if(!moved) go(a,true);            // toque simple: scroll suave
+    cur=null; select(a);              // la lente vuelve a encajar en el botón
+    lastScroll=Date.now();
+  }
+  nav.addEventListener('dragstart',e=>e.preventDefault());
+  links.forEach(a=>a.setAttribute('draggable','false'));
+  nav.addEventListener('pointerup',end);
+  nav.addEventListener('pointercancel',end);
+  // teclado y lectores de pantalla
+  links.forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); if(e.detail===0) go(a,true); }));
+  addEventListener('scroll',sync,{passive:true});
+  addEventListener('resize',()=>{ if(cur){const c=cur; cur=null; select(c);} });
+  sync();
 })();
 </script>
 </body>
