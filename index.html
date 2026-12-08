@@ -628,6 +628,32 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
 .glassnav.drag a.on{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.glassnav .lens{transition:none}}
 </style>
+<style id="glassnav-v2">
+/* Liquid Glass más fiel: barra casi transparente + lente que satura, ilumina y deja un borde cromático al arrastrar */
+.glassnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:none!important;border:0!important;box-shadow:none!important;isolation:isolate}
+.glassnav::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.26));
+  -webkit-backdrop-filter:blur(10px) saturate(190%) brightness(1.05);backdrop-filter:blur(10px) saturate(190%) brightness(1.05);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 2px 3px 6px -3px rgba(255,255,255,.95),inset -2px -3px 6px -3px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.25),0 14px 36px rgba(0,0,0,.2),0 2px 8px rgba(0,0,0,.1)}
+.glassnav a{text-shadow:0 0 10px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.6)}
+.glassnav .lens{transform-origin:50% 50%;
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.22))!important;
+  -webkit-backdrop-filter:blur(1.5px) saturate(230%) brightness(1.14) contrast(1.05);backdrop-filter:blur(1.5px) saturate(230%) brightness(1.14) contrast(1.05);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 3px 4px 8px -3px #fff,inset -3px -4px 8px -3px rgba(255,255,255,.75),inset 0 0 14px rgba(0,0,0,.07),0 6px 18px rgba(0,0,0,.2)!important}
+.glassnav .lens::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;opacity:.35;transition:opacity .25s;pointer-events:none;
+  background:conic-gradient(from 210deg,rgba(255,40,140,.9),rgba(255,200,0,.8),rgba(0,225,255,.9),rgba(120,90,255,.9),rgba(255,40,140,.9));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glassnav.drag .lens{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 55%,rgba(255,255,255,.2))!important;
+  box-shadow:inset 4px 5px 10px -3px #fff,inset -4px -5px 10px -3px rgba(255,255,255,.8),inset 0 0 18px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.3)!important}
+.glassnav.drag .lens::before{opacity:1}
+@media (prefers-reduced-transparency:reduce){
+  .glassnav::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+  .glassnav .lens{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,113,227,.12)!important}
+  .glassnav .lens::before{display:none}
+}
+</style>
 <nav class="glassnav" aria-label="Secciones">
   <span class="lens" aria-hidden="true"></span><a href="#ruta">Ruta</a><a href="#vuelos">Vuelos</a><a href="#presupuesto">Costos</a><a href="#alojamiento">Dormir</a><a href="#info">Info</a>
 </nav>
@@ -1233,10 +1259,10 @@ if(io) io.observe($('#map'));
   let cur=null, dragging=false, moved=false, startX=0, lastScroll=0;
   function place(a, cx){
     // la lente se centra en el link activo, o sigue al dedo mientras se arrastra
-    const w=a.offsetWidth+(dragging?10:0);
-    let x=a.offsetLeft-(dragging?5:0);
+    const w=a.offsetWidth;
+    let x=a.offsetLeft;
     if(dragging&&cx!=null){ x=Math.min(Math.max(cx-w/2,0),nav.clientWidth-w); }
-    lens.style.width=w+'px'; lens.style.transform='translateX('+x+'px)';
+    lens.style.width=w+'px'; lens.style.transform='translateX('+x+'px) scale('+(dragging?1.16:1)+')';
   }
   function select(a, cx){
     if(!a) return;
