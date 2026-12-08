@@ -264,11 +264,6 @@ section{padding:64px 0}
 .big-total{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-end;margin-top:28px}
 .big-total .v{font-family:var(--f-display);font-weight:800;font-size:clamp(64px,11vw,128px);line-height:.9;letter-spacing:-.03em}
 .big-total .v sup{font-size:.3em;vertical-align:top;margin-right:6px;opacity:.7}
-.fly-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;margin-top:22px;padding:16px 20px;border:1px solid rgba(255,255,255,.18);border-radius:16px}
-.fly-total b{display:block;font-size:18px}
-.fly-total small{display:block;font-size:13px;opacity:.7;max-width:48ch}
-.fly-total .fv{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1;color:var(--sun)}
-.fly-total .fv small{font-family:var(--f-body);font-weight:600;margin-top:4px}
 .big-total .ctx{font-size:15px;opacity:.8;max-width:34ch;padding-bottom:10px}
 .stack{display:flex;height:54px;border-radius:14px;overflow:hidden;margin-top:28px;background:rgba(255,255,255,.06)}
 .stack div{transition:flex-grow 1s cubic-bezier(.2,.8,.2,1),padding .4s;min-width:0;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;color:#121a3a}
@@ -462,13 +457,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
     <h2 class="h2 rv">Nuestro vuelo</h2>
     <p class="lead rv">Precios en USD por persona. El vuelo largo (LATAM, 7 al 22 de agosto) salió USD 1.466 por persona con valija. Los tramos dentro de Europa se recalculan con la valija y la cantidad de personas de la barra de arriba.</p>
 
-    <div class="detail">
+    <div class="detail" style="grid-template-columns:1fr">
       <div class="panel" id="itin"></div>
-      <div class="panel">
-        <h3>Costo del vuelo</h3>
-        <div class="sub" id="bd-sub"></div>
-        <div class="breakdown" id="breakdown"></div>
-      </div>
     </div>
   </div>
 </section>
@@ -496,7 +486,6 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
     <h3 class="rv" style="font-size:22px;margin:10px 0 0">De Ibiza a Barcelona y vuelta el domingo</h3>
     <div class="panel rv" style="margin-top:12px"><div class="ret-gap"><div><small>Noches extra en Barcelona</small><b class="num">2 (20 al 22)</b></div><div><small>Alojamiento: 4 personas / 5 personas</small><b class="num">USD 763 / 807</b></div><div><small>Viaje LATAM Barcelona → Buenos Aires</small><b class="num">17 h 05 min</b></div></div><ol class="ret-tl"><li style="--c:#16a097"><div class="tt"><small>Vie 20/08</small><b class="num">14:25</b></div><div class="tb"><h4>Salen del alojamiento en Ibiza</h4><p>2 h 30 antes del vuelo. El aeropuerto queda a 10 minutos en taxi desde Playa d'en Bossa.</p></div></li><li style="--c:#16a097"><div class="tt"><small>Vie 20/08</small><b class="num">16:55</b></div><div class="tb"><h4>Despega el Ryanair Ibiza → Barcelona</h4><p>Vuelo directo de 1 hora. Es un pasaje aparte del vuelo largo (USD 56 por persona con carry-on, valija estimada).</p></div></li><li style="--c:#e8553d"><div class="tt"><small>Vie 20/08</small><b class="num">17:55</b></div><div class="tb"><h4>Aterrizan en Barcelona (El Prat)</h4><p>Salen del aeropuerto hacia el departamento del centro (traslado estimado: 45 minutos con las valijas).</p></div></li><li style="--c:#e8553d"><div class="tt"><small>Sáb 21/08</small><b class="num">Todo el día</b></div><div class="tb"><h4>Sábado libre en Barcelona</h4><p>El día extra: sin vuelos ni valijas. Se puede dejar el equipaje armado para el domingo.</p></div></li><li style="--c:#1f8a5b"><div class="tt"><small>Dom 22/08</small><b class="num">09:30</b></div><div class="tb"><h4>Salen del departamento (estimado)</h4><p>3 h 40 antes del vuelo. El aeropuerto de El Prat queda a unos 30 a 40 minutos del centro en taxi.</p></div></li><li style="--c:#1f8a5b"><div class="tt"><small>Dom 22/08</small><b class="num">10:10</b></div><div class="tb"><h4>Check-in y despacho (estimado)</h4><p>Para un vuelo largo conviene estar despachados 2 h 30 antes.</p></div></li><li style="--c:#1f8a5b"><div class="tt"><small>Dom 22/08</small><b class="num">13:10</b></div><div class="tb"><h4>Despega el LATAM Barcelona → San Pablo</h4><p>Primer tramo, con 1 escala en San Pablo. La duración de la escala no la confirmé.</p></div></li><li style="--c:#d29a12"><div class="tt"><small>Lun 23/08</small><b class="num">01:15</b></div><div class="tb"><h4>Aterrizan en Buenos Aires (Ezeiza)</h4><p>Es de madrugada del lunes: 17 h 05 de viaje contando la escala. Hay que pensar cómo volver a casa a esa hora.</p></div></li></ol>
       <div class="sub" style="margin-top:14px">Alojamiento 20 al 22: Modern Apartment at Passeig de Gràcia 61 (Airbnb), 4 huéspedes, USD 763 en total (USD 191 por persona), cancelación gratis hasta el 21/07/2027. <a href="https://www.airbnb.com.ar/rooms/995740216386278670?check_in=2027-08-20&check_out=2027-08-22&adults=4" target="_blank" rel="noopener">Ver en Airbnb ↗</a></div>
-      <div class="sub" style="margin-top:8px">Vuelo largo: LATAM, 7 al 22 de agosto, USD 1.466 por persona con valija (en la búsqueda de Despegar figuraba USD 1.339). <a href="https://www.despegar.com.ar/shop/flights/results/roundtrip/BUE/BCN/2027-08-07/2027-08-22/3/0/0" target="_blank" rel="noopener">Ver búsqueda en Despegar ↗</a></div>
     </div>
   </div>
 </section>
@@ -510,10 +499,6 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
     <div class="big-total">
       <div class="v num"><sup>USD</sup><span id="tot">0</span></div>
       <div class="ctx" id="tot-ctx"></div>
-    </div>
-    <div class="fly-total">
-      <div><b>Solo vuelos</b><small id="fly-ctx"></small></div>
-      <div class="fv num">USD <span id="fly-tot">0</span><small>por persona</small></div>
     </div>
     <div class="stack" id="stack"></div>
     <div class="stack-key" id="stack-key"></div>
@@ -541,7 +526,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <div class="eyebrow rv">Hospedajes</div>
     <h2 class="h2 rv">Un Airbnb para 5 por ciudad, en zona céntrica</h2>
-    <p class="lead rv">Una opción por ciudad, para 5 personas, cerca de lo más céntrico y con las fechas de la ruta. Los datos salen de cada anuncio de Airbnb (diciembre de 2026). No puse precios: dependen de las fechas, así que se ven al abrir el link. Ojo con Ámsterdam, donde no se puede alquilar para 5.</p>
+    <p class="lead rv">Una opción por ciudad, para 5 personas, cerca de lo más céntrico y con las fechas de la ruta. Los datos salen de cada anuncio de Airbnb (diciembre de 2026). Todos tienen aire acondicionado, menos la habitación de Ámsterdam (tiene ventiladores). Los precios dependen de las fechas, así que se ven al abrir el link (solo París lo trae acá). Ojo con Ámsterdam, donde no se puede alquilar para 5.</p>
     <div class="lodges">
       <article class="lodge a5">
         <div class="top" style="background:var(--bcn)"><small>08 → 10 y 20 → 22 ago · 4 noches</small><h3>Barcelona</h3></div>
@@ -597,7 +582,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
 <section id="info" style="padding-top:20px">
   <div class="wrap">
     <div class="eyebrow rv">Datos útiles</div>
-    <h2 class="h2 rv">Tramos, traslados y cancelaciones</h2>
+    <h2 class="h2 rv">Tramos dentro de Europa y traslados</h2>
     <div class="info-grid">
       <div class="panel rv">
         <h3>Tramos dentro de Europa</h3>
@@ -620,56 +605,12 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
           </tbody>
         </table></div>
       </div>
-      <div class="panel rv">
-        <h3>Cancelación de vuelos</h3>
-        <div class="sub">Política de cancelación por aerolínea</div>
-        <div class="tbl"><table>
-          <thead><tr><th>Aerolínea</th><th>Se puede cancelar</th></tr></thead>
-          <tbody>
-            <tr><td>LATAM</td><td><span class="pill good">24 h gratis</span></td></tr>
-            <tr><td>Iberia</td><td><span class="pill good">24 h gratis</span></td></tr>
-            <tr><td>Air France</td><td><span class="pill warn">sin confirmar</span></td></tr>
-            <tr><td>Wizz Air</td><td><span class="pill warn">solo con cargo</span></td></tr>
-            <tr><td>Vueling</td><td><span class="pill bad">no</span></td></tr>
-            <tr><td>Ryanair</td><td><span class="pill bad">no</span></td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="panel rv">
-        <h3>Ibiza: alternativas</h3>
-        <div class="sub">Alternativas para 6 personas, 2 noches, tarifa sin reembolso (USD, Booking 1/12/2026). Para 4: Ibiza Sun, 1 suite de 2 dormitorios, USD 1.174</div>
-        <div class="ibz-bars" id="ibz"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="historial" style="padding-top:20px">
-  <div class="wrap">
-    <div class="eyebrow rv">Historial</div>
-    <h2 class="h2 rv">Cómo fueron cambiando los precios</h2>
-    <p class="lead rv">Las letras A a E de esta tabla eran las opciones de vuelo anteriores, que ya se descartaron. Total por persona (vuelo largo + tramos de Europa + alojamiento, ruta con Ámsterdam) en cada fecha en que busqué precios. Ojo: el 16/11 era para 7 personas y las opciones eran distintas (por ejemplo, la D era LEVEL + British Airways y la B de LATAM tenía otros horarios), así que la comparación exacta es entre el 23/11 y el 1/12.</p>
-    <div class="panel rv" style="padding:16px 18px">
-      <div class="swipe-hint">Deslizá la tabla para ver todo →</div><div class="tbl"><table class="vtable"><thead><tr><th rowspan="2">Opción</th><th colspan="2" style="text-align:center">16/11<br><small style="font-weight:500">7 personas</small></th><th colspan="2" style="text-align:center">23/11<br><small style="font-weight:500">6 personas</small></th><th colspan="2" style="text-align:center">1/12<br><small style="font-weight:500">6 personas</small></th><th colspan="2" style="text-align:center">Hoy vs 23/11</th></tr><tr><th>Carry-on</th><th>Valija</th><th>Carry-on</th><th>Valija</th><th>Carry-on</th><th>Valija</th><th>Carry-on</th><th>Valija</th></tr></thead><tbody><tr><td><span class="lt" style="background:#8a8f9e">A</span>Air France + Ryanair</td><td class="num">2.152</td><td class="num">2.440</td><td class="num">2.350</td><td class="num">2.556</td><td class="num">2.496</td><td class="num">2.715</td><td class="num worst">+146</td><td class="num worst">+159</td></tr><tr><td><span class="lt" style="background:#1f8a5b">B</span>LATAM + Vueling</td><td class="num">2.179</td><td class="num">2.576</td><td class="num">2.721</td><td class="num">2.821</td><td class="num">2.786</td><td class="num">3.064</td><td class="num worst">+65</td><td class="num worst">+243</td></tr><tr><td><span class="lt" style="background:#d29a12">C</span>LEVEL + Vueling</td><td class="num">2.473</td><td class="num">2.850</td><td class="num">2.594</td><td class="num">2.931</td><td class="num">2.671</td><td class="num">3.013</td><td class="num worst">+77</td><td class="num worst">+82</td></tr><tr><td><span class="lt" style="background:#8a4fd0">D</span>LEVEL + otra aerolínea</td><td class="num">2.448</td><td class="num">2.696</td><td class="num">3.156</td><td class="num">3.454</td><td class="num">3.208</td><td class="num">3.507</td><td class="num worst">+52</td><td class="num worst">+53</td></tr><tr><td><span class="lt" style="background:#e0782e">E</span>Avianca</td><td class="num">2.406</td><td class="num">2.595</td><td class="num">2.599</td><td class="num">2.688</td><td class="num">2.632</td><td class="num">2.718</td><td class="num worst">+33</td><td class="num worst">+30</td></tr><tr><td style="color:var(--muted)">Tramos de Europa</td><td class="num">207</td><td class="num">396</td><td class="num">295</td><td class="num">384</td><td class="num">313</td><td class="num">399</td><td></td><td></td></tr><tr><td style="color:var(--muted)">Alojamiento (12 noches; la C, 14)</td><td class="num" colspan="2" style="text-align:center">841</td><td class="num" colspan="2" style="text-align:center">969</td><td class="num" colspan="2" style="text-align:center">982</td><td></td><td></td></tr></tbody></table></div>
-      <p class="free-note" style="margin-top:12px">Antes, el 11 y el 15/11, el pasaje Buenos Aires – Barcelona más barato rondaba USD 926 a 942 por persona (LATAM y Air France, ida y vuelta, 7 de agosto al 20); esas búsquedas fueron en Skyscanner con otras condiciones y no están en la tabla. USD por persona.</p>
-    </div>
-  </div>
-</section>
-
-<section id="paginas" style="padding-top:20px">
-  <div class="wrap">
-    <div class="eyebrow rv">Comparación entre páginas</div>
-    <h2 class="h2 rv">Qué decía cada página (5 y 6/12)</h2>
-    <p class="lead rv">Vuelo largo Buenos Aires – Barcelona, ida y vuelta del 7 al 20 de agosto, 6 pasajeros, USD por persona (salvo donde dice ARS). Es el mismo vuelo con distinto precio según dónde se compre: la diferencia entre páginas llega a USD 100 a 200 por persona.</p>
-    <div class="panel rv" style="padding:16px 18px">
-      <div class="swipe-hint">Deslizá la tabla para ver todo →</div><div class="tbl"><table class="vtable"><thead><tr><th>Página</th><th>Sin equipaje</th><th>Con carry-on</th><th>Con valija</th><th>Otros</th></tr></thead><tbody><tr><td><b>Skyscanner</b></td><td style="text-align:left;font-size:13px">968 · LATAM, 1 escala (AEP 11:45)</td><td style="text-align:left;font-size:13px">1.117 · LATAM + Iberia, 2 escalas</td><td style="text-align:left;font-size:13px">1.268 · Lufthansa + SWISS</td><td style="text-align:left;font-size:13px">LEVEL directo: 1.285 / 1.434 / 1.556 (6/12)</td></tr><tr><td><b>Kayak</b></td><td style="text-align:left;font-size:13px">989 · LATAM, 1 escala</td><td style="text-align:left;font-size:13px">1.173 · SWISS, 2 escalas</td><td style="text-align:left;font-size:13px">1.283 · SWISS (LATAM 1.334)</td><td style="text-align:left;font-size:13px">Air France 1.615 / 1.762 · LEVEL carry-on 1.222 · Avianca 1.235</td></tr><tr><td><b>Despegar</b></td><td style="text-align:left;font-size:13px">1.259 · LATAM, 2 escalas</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">Swiss 1.305 · LEVEL directo 1.495 (precio base, sin valija)</td></tr><tr><td><b>Google Flights</b></td><td style="text-align:left;font-size:13px">1.127 (el más bajo)</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">SWISS 1.213 · Lufthansa 1.217 · LEVEL 1.550 · Avianca 1.585</td></tr><tr><td><b>Turismocity</b></td><td style="text-align:left;font-size:13px">LATAM vía Despegar: ARS 1.948.136 (1 pasajero)</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">Avianca USD 1.241 · LEVEL ARS 2.430.289</td></tr><tr><td><b>LATAM (web)</b></td><td style="text-align:left;font-size:13px">Ida más barata: 17:00 EZE, 2 paradas, ARS 1.494.656 por persona</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">—</td><td style="text-align:left;font-size:13px">Precios en pesos, no comparables directo</td></tr></tbody></table></div>
-      <p class="free-note" style="margin-top:12px">Esas son las páginas que respondieron. Las webs de Air France, LEVEL, Iberia y Avianca no las pude abrir. Las versiones anteriores de la página (1/12 y 23/11) siguen en el historial de GitHub.</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Datos tomados de la planilla “Viaje Europa agosto 2027 – Presupuesto y links”. Vuelo largo: USD 1.466 por persona con valija (LATAM, 7 al 22 de agosto). Tramos de Europa de Skyscanner y de las aerolíneas (4 pasajeros, 6/12). Alojamiento para 4 personas (Booking y Airbnb, 6/12). Los precios pueden cambiar. El Eurostar todavía no está a la venta para agosto 2027: el precio de USD 39 es de referencia. Las reservas anteriores de Barcelona (para 8) y de Roma (para 7) se cancelan gratis hasta el 25/07 y el 11/08.</div>
+  <div class="wrap">Datos de la planilla “Viaje Europa agosto 2027 – Presupuesto y links”. Tramos de Europa de Skyscanner y de las aerolíneas (4 pasajeros, 6/12); el Eurostar todavía no está a la venta, USD 39 es de referencia. Alojamiento de Booking y Airbnb (6/12). Los precios pueden cambiar.</div>
 </footer>
 
 <script>
@@ -756,9 +697,7 @@ const LODGES = {
    p5rev:{cancel:'Cancelación gratis hasta el 27/07 (USD 795 en total)', url:'https://www.airbnb.com.ar/rooms/706866991374692482?check_in=2027-08-10&check_out=2027-08-12&adults=5'}},
 };
 
-const IBZ = [
-  ['Heaven',1267],['Hostal Ripoll',1283],['Bon Sol',1464],['Ibiza Sun Apartments',1783,true],['Arlanza',1860]
-];
+
 
 /* Tiempo libre: [día de agosto, hora decimal] llegada al alojamiento y salida */
 const FREE_OPT = {
@@ -969,25 +908,10 @@ function drawItin(){
     </div>
     <div class="note">La duración de la vuelta se cuenta desde que sale el LATAM de Barcelona hasta que llega a Buenos Aires, con la escala incluida.</div>`;
 }
-function drawBreakdown(){
-  const o=OPTS[state.opt], m=o[mode()];
-  $('#bd-sub').textContent = 'Vuelo largo con valija (precio final) · USD por persona';
-  const rows=[['Vuelo largo ida y vuelta',m.long]];
-  if(o.par) rows.push([`${o.par.from||'París'} → Barcelona (${o.par.carrier})`,m.par]);
-  if(m.night) rows.push(['Noche extra',m.night]);
-  $('#breakdown').innerHTML = rows.map(r=>`<div class="brow"><span>${r[0]}</span><span>USD ${fmt(r[1])}</span></div>`).join('')
-    + `<div class="btotal"><span>Total vuelos</span><b class="num" id="bt-v">0</b></div>`;
-  const v=$('#bt-v'); v.dataset.v = drawBreakdown._last||0; countTo(v,m.total); drawBreakdown._last=m.total;
-}
 /* ======== PRESUPUESTO ======== */
 function drawBudget(){
   const o=OPTS[state.opt], m=o[mode()], total=tripTotal(state.opt);
   countTo($('#tot'), total);
-  // Solo pasajes de avión: sin noche extra, trenes ni alojamiento
-  const legsFly = LEGS.filter(l=>!l.train).reduce((s,l)=>s+l[mode()],0);
-  const fly = m.long + m.par + legsFly;
-  countTo($('#fly-tot'), fly);
-  $('#fly-ctx').textContent = `Largo USD ${fmt(m.long)}${m.par?` + ${o.par.from||'París'} → Barcelona USD ${fmt(m.par)}`:''} + dentro de Europa USD ${fmt(legsFly)}. No incluye ${['alojamiento', m.night&&'noche extra', LEGS.some(l=>l.train)&&'Eurostar (tren)'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' ni $1')}.`;
   $('#tot-ctx').innerHTML = `Opción <b>${state.opt}</b> (${o.name.toLowerCase()}), ${state.bag?'con valija':'solo carry-on'}, <b>${state.pax} personas</b>, ${ROUTES[state.route].label.toLowerCase()}.`
     + (state.pax===4?' Alojamiento para 4 (el vuelo largo es de 3, el cuarto compra aparte).':state.pax===5?' Alojamiento para 5 (el vuelo largo es de 3, los otros dos compran aparte).':'');
   const parts=[
@@ -1033,11 +957,6 @@ function drawInfoLegs(){
   $('#legs').innerHTML = LEGS.map(l=>`<tr><td>${l.day}</td><td>${l.from} → ${l.to}<br><span class="carrier">${l.how}${l.note?' · '+l.note:''}</span></td><td class="r num">USD ${l.carry}</td><td class="r num">USD ${l.bag}</td></tr>`).join('');
   $('#legs-sub').innerHTML=`<td></td><td><b>Subtotal</b></td><td class="r"><b>USD ${EUsum('carry')}</b></td><td class="r"><b>USD ${EUsum('bag')}</b></td>`;
 }
-function drawInfo(){
-  const mx=Math.max(...IBZ.map(i=>i[1]));
-  $('#ibz').innerHTML = IBZ.map(([n,v,sel])=>`<div class="ib${sel?' sel':''}"><span>${n}${sel?' <span class="pill good">elegido</span>':''}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><b class="num">${fmt(v)}</b></div>`).join('');
-}
-
 /* ======== TIEMPO LIBRE ======== */
 function drawFree(){
   const hf=document.getElementById('hero-free'); if(hf) hf.textContent='~'+Math.round(freeTotal(state.opt))+' h para pasear';
@@ -1096,7 +1015,7 @@ function update(){
   document.querySelectorAll('[data-sw]').forEach(b=>{b.setAttribute('aria-checked',String(state.bag)); b.querySelector('.lbl-on').classList.toggle('on',state.bag); b.querySelector('.lbl-off').classList.toggle('on',!state.bag);});
   document.querySelectorAll('#seg-bag button').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.bag==='1')===state.bag)));
   document.querySelectorAll('#seg-pax button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.pax===state.pax)));
-  drawItin(); drawBreakdown(); drawBudget(); drawLodges(); drawFree();
+  drawItin(); drawBudget(); drawLodges(); drawFree();
   const prevBack = drawMap._back; const back = !!OPTS[state.opt].par;
   if(prevBack!==back || drawMap._first===undefined || drawMap._force){ drawMap(); drawMap._first=1; drawMap._back=back; if(drawMap._force && drawMap._played) playMapDraw(); drawMap._force=false; }
 }
@@ -1117,7 +1036,7 @@ const io = 'IntersectionObserver' in window && !REDUCED ? new IntersectionObserv
 },{threshold:.15}) : null;
 function observe(list){ if(io) list.forEach((el,i)=>{ el.style.animationDelay=(i%6*.07)+'s'; io.observe(el); }); }
 
-drawInfo(); update();
+update();
 observe(document.querySelectorAll('.rv'));
 if(io) io.observe($('#map'));
 </script>
