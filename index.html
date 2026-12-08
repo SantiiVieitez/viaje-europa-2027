@@ -663,6 +663,28 @@ body .btn.solid:hover{background:#0077ed}
 body .btn:active{transform:scale(.97)}
 body .lodge .links{gap:10px}
 </style>
+<style id="glass-adaptive">
+/* Liquid Glass adaptativo: sobre zonas oscuras la barra y el menú pasan a vidrio oscuro con texto claro */
+.glassnav a,.topbar .tb-in,.topbar .tb-in *{transition:color .3s,background-color .3s}
+.glassnav.dark::before{background:linear-gradient(135deg,rgba(72,72,78,.55),rgba(30,30,33,.38));border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(16px) saturate(160%) brightness(1.15);backdrop-filter:blur(16px) saturate(160%) brightness(1.15);
+  box-shadow:inset 2px 3px 6px -3px rgba(255,255,255,.4),inset -2px -3px 6px -3px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.05),0 14px 36px rgba(0,0,0,.5)}
+.glassnav.dark a,.glassnav.dark a.on,.glassnav.dark.drag a.on{color:#f5f5f7;text-shadow:none}
+.glassnav.dark a.on{color:#fff;font-weight:700}
+.glassnav.dark .lens{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1))!important;border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(1.5px) saturate(200%) brightness(1.35);backdrop-filter:blur(1.5px) saturate(200%) brightness(1.35);
+  box-shadow:inset 2px 3px 6px -3px rgba(255,255,255,.65),inset -2px -3px 6px -3px rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.45)!important}
+.glassnav.dark.drag .lens{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;box-shadow:inset 3px 4px 8px -3px rgba(255,255,255,.7),inset -3px -4px 8px -3px rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.55)!important}
+
+.topbar.dark .tb-in{background:linear-gradient(135deg,rgba(72,72,78,.6),rgba(30,30,33,.42));border-color:rgba(255,255,255,.2);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.5);color:#f5f5f7}
+.topbar.dark .tb-brand,.topbar.dark .tb-total b,.topbar.dark .tsw{color:#fff}
+.topbar.dark .tb-lbl,.topbar.dark .tb-total small{color:rgba(245,245,247,.65)}
+.topbar.dark .tseg{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.topbar.dark .tseg button{color:rgba(245,245,247,.75)}
+.topbar.dark .tseg button[aria-pressed="true"]{background:#fff;color:#1d1d1f}
+.topbar.dark .tsw[aria-checked="false"] .swt{background:rgba(255,255,255,.22)}
+</style>
 <nav class="glassnav" aria-label="Secciones">
   <span class="lens" aria-hidden="true"></span><a href="#ruta">Ruta</a><a href="#vuelos">Vuelos</a><a href="#presupuesto">Costos</a><a href="#alojamiento">Dormir</a><a href="#info">Info</a>
 </nav>
@@ -1327,6 +1349,25 @@ if(io) io.observe($('#map'));
   addEventListener('scroll',sync,{passive:true});
   addEventListener('resize',()=>{ if(cur){const c=cur; cur=null; select(c);} });
   sync();
+})();
+</script>
+<script>
+(function(){
+  const nav=document.querySelector('.glassnav'), top=document.querySelector('.topbar'), bar=top&&top.querySelector('.tb-in');
+  const DARK='.hero,.budget,.map-card';
+  function dark(el){
+    if(!el) return false;
+    const r=el.getBoundingClientRect(); if(!r.width) return false;
+    const prev=el.style.pointerEvents; el.style.pointerEvents='none';
+    const y=r.top+r.height/2; let n=0;
+    [.2,.5,.8].forEach(f=>{ const t=document.elementFromPoint(r.left+r.width*f,y); if(t&&t.closest(DARK)) n++; });
+    el.style.pointerEvents=prev;
+    return n>=2;
+  }
+  let tick=false;
+  function run(){ tick=false; nav.classList.toggle('dark',dark(nav)); if(top) top.classList.toggle('dark',dark(bar)); }
+  function req(){ if(!tick){ tick=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('load',req); run();
 })();
 </script>
 </body>
