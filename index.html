@@ -521,6 +521,10 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
     </div>
     <div class="stack" id="stack"></div>
     <div class="stack-key" id="stack-key"></div>
+    <div class="int-legs">
+      <h3>Tramos internos, uno por uno</h3>
+      <ul id="int-legs"></ul>
+    </div>
   </div>
 </section>
 
@@ -801,6 +805,20 @@ section{padding:88px 0}
 .budget .eyebrow{color:rgba(245,245,247,.6)}
 .budget .lead{color:rgba(245,245,247,.65)}
 .big-total .v{font-weight:700;letter-spacing:-.05em}
+.big-total .v sup{letter-spacing:0}
+.int-legs{margin-top:44px}
+.int-legs h3{font-size:21px;margin:0 0 8px;color:#f5f5f7}
+.int-legs ul{list-style:none;margin:0;padding:0}
+.int-legs li{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.int-legs .d{flex:0 0 84px;font-size:14px;color:#a1a1a6}
+.int-legs .w{flex:1;min-width:0;font-size:17px;color:#f5f5f7}
+.int-legs .w b{font-weight:600}
+.int-legs small{display:block;font-size:14px;color:#a1a1a6;margin-top:3px}
+.int-legs em{font-style:normal}
+.int-legs em.ok{color:#30d158}
+.int-legs .p{font-size:17px;font-weight:600;color:#f5f5f7;white-space:nowrap}
+.int-legs .t .p{color:#2997ff}
+@media(max-width:600px){.int-legs li{gap:12px}.int-legs .d{flex-basis:74px}}
 .fly-total{border:0;background:#1d1d1f;border-radius:20px}
 .fly-total .fv{color:#2997ff;font-weight:700}
 .stack{border-radius:16px;background:#1d1d1f}
@@ -1179,7 +1197,11 @@ function drawBudget(){
   if(!st.children.length) parts.forEach(p=>st.insertAdjacentHTML('beforeend',`<div style="background:${p[2]};flex-grow:0"></div>`));
   [...st.children].forEach((d,i)=>{ d.textContent = parts[i][1]? 'USD '+fmt(parts[i][1]) : ''; requestAnimationFrame(()=>{d.style.flexGrow=parts[i][1]; d.style.padding=parts[i][1]?'0 12px':'0';}); });
   $('#stack-key').innerHTML = parts.map(p=>`<div class="sk${p[1]?'':' zero'}"><i style="background:${p[2]}"></i>${p[0]}<b>USD ${fmt(p[1])}</b></div>`).join('');
-
+  // Desglose de los tramos internos (incluye Ibiza → Barcelona, que en la barra va aparte)
+  const ints = LEGS.map(l=>({day:l.day, r:`${l.from} → ${l.to.replace(' (FCO)','')}`, c:l.carrier, ok:/^✓/.test(l.note||''), st:/^✓/.test(l.note||'')?'Comprado':l.train?'Todavía no está a la venta':'Falta comprar', v:l[mode()]}));
+  if(m.par) ints.push({day:'Vie 20/08', r:`${o.par.from} → Barcelona`, c:o.par.carrier, ok:false, st:'Falta comprar', v:m.par});
+  $('#int-legs').innerHTML = ints.map(l=>`<li><span class="d num">${l.day}</span><span class="w"><b>${l.r}</b><small>${l.c} · <em class="${l.ok?'ok':''}">${l.ok?'✓ ':''}${l.st}</em></small></span><b class="p num">USD ${fmt(l.v)}</b></li>`).join('')
+    + `<li class="t"><span class="d"></span><span class="w"><b>Total internos</b></span><b class="p num">USD ${fmt(ints.reduce((a,l)=>a+l.v,0))}</b></li>`;
 }
 
 /* ======== ALOJAMIENTO ======== */
